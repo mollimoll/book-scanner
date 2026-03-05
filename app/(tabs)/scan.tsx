@@ -1,5 +1,7 @@
 import { Button, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { ThemedText } from '@/components/themed-text';
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import { useState } from 'react';
 
@@ -23,18 +25,16 @@ export default function ScanScreen() {
   }
 
   return (
-    <View style={{
-      backgroundColor: "peachpuff",
-      flex: 1,
-      paddingTop: 140
-    }}>
-      <CameraView barcodeScannerSettings={{
-        barcodeTypes: ["ean13"],
-      }}
+    <SafeAreaView style={styles.container}>
+      <CameraView
+        barcodeScannerSettings={{
+          barcodeTypes: ["ean13"],
+        }}
         onBarcodeScanned={(result) => setBarcodeData(result.data)}
-        style={styles.camera} />
-      {barcodeData && <Text>{barcodeData}</Text>}
-    </View>
+        style={styles.camera}
+      />
+      {barcodeData && <ThemedText>{barcodeData}</ThemedText>}
+    </SafeAreaView>
   );
 }
 const styles = StyleSheet.create({
